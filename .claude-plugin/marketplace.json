@@ -1,0 +1,21 @@
+{
+  "name": "esos-volvo-sot",
+  "owner": {
+    "name": "ESOS Constitution Administrator",
+    "email": "wispelberg@gmail.com"
+  },
+  "metadata": {
+    "description": "Single-plugin marketplace that ships the Volvo SO&T ESOS plugin. Wraps the repository so it can be installed via `/plugin marketplace add` + `/plugin install`.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "esos-volvo-sot",
+      "source": "./",
+      "description": "Volvo SO&T (Service Operations & Technology / Service Supply Chain) ESOS constitution as a Claude Code plugin. Provides the five specialist subagents, the auxiliary health-check agent, common skills, per-role review skills, health skills, and the validate workflow skill.",
+      "version": "1.0.0",
+      "category": "constitution",
+      "tags": ["esos", "constitution", "volvo-sot", "automotive", "spare-parts", "supply-chain"]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "spec_version": "1.0",
+  "name": "esos-volvo-sot",
+  "display_name": "Volvo SO&T ESOS Plugin",
+  "version": "1.0.0",
+  "description": "Domain-specific ESOS constitution for the Volvo Service Operations & Technology (SO&T) / Service Supply Chain domain — service-parts ordering and replenishment, supplier/EDI integration, prognostics and diagnostics, recall and warranty traceability, and pricing controls. Derived from the Generic Plugin Constitution v4.2.2 and fully self-contained: ships five specialist subagents, an auxiliary repository health-check agent, common and review skills, health skills, and the validate workflow skill. Severity tier: relaxed.",
+  "type": "domain-constitution",
+  "inherits_from": "esos-generic-plugin-constitution@4.2.2",
+  "kind": "derived",
+  "license": "see LICENSE in repository root",
+  "homepage": "https://github.com/dirkmatheussen/volvo-sot-constitution",
+  "maintainers": [
+    {
+      "name": "ESOS Constitution Administrator",
+      "email": "wispelberg@gmail.com"
+    }
+  ],
+  "ratified": "2026-06-01",
+  "last_amended": "2026-06-01",
+  "constitution": {
+    "version": "1.0.0",
+    "severity_tier": "relaxed",
+    "root": "constitution.md",
+    "rulesets_dir": "rulesets",
+    "domain_dir": "domain",
+    "shared_dir": "shared",
+    "validation_prompt": "VALIDATION.md",
+    "changelog": "CHANGELOG.md"
+  },
+  "provides": {
+    "agents": [
+      { "name": "esos-analyst",      "path": "agents/esos-analyst.md",      "specialist_class": "BUSINESS_REQUIREMENTS_VERIFICATION" },
+      { "name": "esos-security",     "path": "agents/esos-security.md",     "specialist_class": "SECURITY_REQUIREMENTS_VERIFICATION" },
+      { "name": "esos-compliance",   "path": "agents/esos-compliance.md",   "specialist_class": "COMPLIANCE_REQUIREMENTS_VERIFICATION" },
+      { "name": "esos-coding",       "path": "agents/esos-coding.md",       "specialist_class": "IMPLEMENTATION_ARTIFACT_GENERATION" },
+      { "name": "esos-testing",      "path": "agents/esos-testing.md",      "specialist_class": "TEST_ARTIFACT_GENERATION" },
+      { "name": "esos-health-check", "path": "agents/esos-health-check.md", "kind": "auxiliary" }
+    ],
+    "skills": {
+      "common": [
+        { "name": "esos-finding-emission",    "path": "skills/esos-finding-emission/SKILL.md" },
+        { "name": "esos-ruleset-resolution",  "path": "skills/esos-ruleset-resolution/SKILL.md" },
+        { "name": "esos-severity-tier",       "path": "skills/esos-severity-tier/SKILL.md" }
+      ],
+      "review": [
+        { "name": "esos-analyst-review",      "path": "skills/esos-analyst-review/SKILL.md",    "role": "analyst" },
+        { "name": "esos-security-review",     "path": "skills/esos-security-review/SKILL.md",   "role": "security" },
+        { "name": "esos-compliance-review",   "path": "skills/esos-compliance-review/SKILL.md", "role": "compliance" },
+        { "name": "esos-coding-review",       "path": "skills/esos-coding-review/SKILL.md",     "role": "coding" },
+        { "name": "esos-testing-review",      "path": "skills/esos-testing-review/SKILL.md",    "role": "testing" }
+      ],
+      "health": [
+        { "name": "esos-repo-health-check", "path": "skills/esos-repo-health-check/SKILL.md" },
+        { "name": "esos-health-scoring",    "path": "skills/esos-health-scoring/SKILL.md" }
+      ],
+      "workflow": [
+        { "name": "esos-validate-constitution", "path": "skills/esos-validate-constitution/SKILL.md", "base_only": false }
+      ]
+    },
+    "commands": [
+      {
+        "name": "esos-health-check",
+        "description": "Run a high-level repository health check against a Volvo SO&T evidence/implementation repo path; emits structured JSON scores per specialist dimension.",
+        "agent": "esos-health-check"
+      }
+    ],
+    "hooks": [],
+    "mcp_servers": []
+  },
+  "self_containment": {
+    "policy": "strict",
+    "external_references_allowed": false,
+    "notes": "This derived plugin contains its own copy of every ruleset, common skill, review skill, health skill, subagent shell, domain doc, shared doc, and the validate workflow skill. It has no runtime dependency on the generic base or any other ESOS plugin."
+  },
+  "derived_from_brief": {
+    "brief_ref": "Volvo-SO&T-brief.yml",
+    "derived_at": "2026-06-01",
+    "base": "esos-generic-plugin-constitution@4.2.2",
+    "severity_tier": "relaxed",
+    "risk_profile": "low",
+    "extra_mandatory_sections": ["recall_traceability", "supplier_integration", "pricing_controls"],
+    "note": "Re-run esos-create-constitution from a future base MAJOR against the same brief to re-derive."
+  },
+  "forward_compatibility": {
+    "manifest_evolution_policy": "Additive keys MAY appear in higher spec_versions; consumers MUST ignore unknown keys. Removing a documented key requires a MAJOR spec_version bump.",
+    "unknown_fields": "ignore"
+  }
+}
